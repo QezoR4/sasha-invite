@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fdf1f6">
+    <meta name="description" content="Дорогая Александра, приглашаем тебя на девичник Girls Party!">
+    <title>Girls Party — приглашение для Александры</title>
+    <style>
+:root {
+	color-scheme: light;
+	--plum:#a33d64;
+	--wine:#87304f;
+	--pink:#e682ac;
+	--blush:#fbe7f0;
+	--paper:#fffafa;
+	--ink:#67253f;
+	--line:#e6bacd;
+}
+* {
+	box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	margin: 0;
+	color: var(--ink);
+	font-family: Arial, Helvetica, sans-serif;
+	background:
+		radial-gradient(ellipse at 9% 9%, #f6c7d9 0, transparent 36%),
+		radial-gradient(ellipse at 96% 52%, #f5c4d5, transparent 38%), #fff1f6;
+}
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+	background-image: radial-gradient(#cf85a128 0.7px, transparent 0.7px);
+	background-size: 5px 5px;
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
+button {
+	font: inherit;
+}
+.topbar {
+	max-width: 1120px;
+	margin: auto;
+	padding: 21px 30px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.brand {
+	font-size: clamp(20px, 3vw, 26px);
+	font-weight: 900;
+	letter-spacing: -0.08em;
+	color: var(--wine);
+}
+.brand span {
+	color: var(--pink);
+	padding: 0 0.15em;
+	font-size: 0.75em;
+}
+.top-link {
+	font-size: 14px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.top-link span {
+	font-size: 25px;
+	line-height: 1;
+	color: var(--plum);
+}
+main {
+	padding: 10px 24px 24px;
+}
+.hero {
+	max-width: 660px;
+	margin: 0 auto;
+}
+.poster {
+	position: relative;
+	container-type: inline-size;
+	isolation: isolate;
+	width: 100%;
+	aspect-ratio: 2/3;
+	background: #fffafb;
+	border: 1px solid #fff9;
+	border-radius: 26px;
+	overflow: hidden;
+	box-shadow:
+		0 20px 70px #9f3c6033,
+		0 1px 5px #83294d20;
+	color: var(--plum);
+}
+.collage {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	z-index: -1;
+}
+.letter {
+	position: absolute;
+	top: 26%;
+	left: 18%;
+	right: 7%;
+	text-align: center;
+	font-size: 3.85cqw;
+	line-height: 1.13;
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	text-wrap: pretty;
+	text-shadow: 0 1px 4px #fff9;
+}
+.letter p {
+	margin: 0;
+}
+.letter .salutation {
+	font-size: 4.15cqw;
+	margin: 0 0 2.4cqw;
+	font-weight: 700;
+}
+.party-title {
+	position: absolute;
+	top: 47%;
+	left: 11%;
+	right: 4%;
+}
+.party-title h1 {
+	font-size: 17cqw;
+	letter-spacing: -0.07em;
+	font-weight: 600;
+	line-height: 0.83;
+	margin: 0;
+}
+.party-title h1 span,
+.party-title h1 em {
+	display: block;
+	font-style: normal;
+}
+.party-title h1 em {
+	margin-top: 1.7cqw;
+	text-align: right;
+	color: #e56f9f;
+}
+.date-stamp {
+	position: absolute;
+	top: 0.7cqw;
+	right: 2cqw;
+	text-align: center;
+	color: #c36085;
+	font-size: 3.1cqw;
+	font-weight: 600;
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+	background: #fff9;
+	padding: 0.6cqw;
+	border-radius: 2cqw;
+}
+.date-stamp strong {
+	font-weight: 700;
+}
+.bye {
+	position: absolute;
+	left: 4cqw;
+	bottom: 2.1cqw;
+	font-size: 3.2cqw;
+	line-height: 1.07;
+	font-weight: 600;
+	text-align: center;
+}
+.poster-note {
+	position: absolute;
+	bottom: 1.6%;
+	left: 3.5%;
+	max-width: 48%;
+	color: var(--wine);
+	font-weight: 700;
+	line-height: 1.13;
+	letter-spacing: -0.035em;
+	font-size: 2.55cqw;
+	text-shadow: 0 1px 3px #fff;
+}
+.scroll-link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	padding: 24px 0 10px;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--wine);
+}
+.scroll-link span {
+	font-size: 28px;
+	line-height: 0.7;
+}
+.details {
+	max-width: 660px;
+	margin: 20px auto 0;
+	background: #fffcfd;
+	border: 1px solid #fff;
+	border-radius: 26px;
+	padding: clamp(27px, 6vw, 58px);
+	box-shadow: 0 18px 56px #9f3c601c;
+	text-align: center;
+}
+.section-kicker {
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.18em;
+	color: var(--plum);
+}
+h2 {
+	font-size: clamp(39px, 8vw, 64px);
+	letter-spacing: -0.07em;
+	line-height: 0.98;
+	margin: 19px 0 20px;
+	color: var(--wine);
+}
+h2 i {
+	font-family: Georgia, serif;
+	font-weight: 400;
+	color: #ce658b;
+	letter-spacing: -0.06em;
+}
+.detail-intro {
+	font-size: 16px;
+	line-height: 1.6;
+	margin: 0 auto 29px;
+	max-width: 425px;
+}
+.date-card {
+	margin-bottom: 10%;
+	display: flex;
+	gap: 22px;
+	align-items: center;
+	text-align: left;
+	background: #fbe5ee;
+	border-radius: 18px;
+	padding: 20px 23px;
+}
+.big-date {
+	font-size: clamp(36px, 8vw, 53px);
+	letter-spacing: -0.09em;
+	font-weight: 800;
+	color: var(--wine);
+	white-space: nowrap;
+}
+.big-date span {
+	color: #e77da8;
+}
+.day-info {
+	display: grid;
+	gap: 5px;
+	font-size: 14px;
+	line-height: 1.35;
+}
+.day-info strong {
+	font-size: 16px;
+}
+.dress-card {
+	display: flex;
+	gap: 15px;
+	align-items: center;
+	text-align: left;
+	padding: 22px 4px;
+}
+.dress-icon {
+	width: 53px;
+	height: 53px;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	font-size: 34px;
+	color: #ce658b;
+	background: #fff;
+}
+.dress-card h3 {
+	margin: 0 0 4px;
+	font-size: 17px;
+}
+.dress-card p {
+	margin: 0;
+	font-size: 15px;
+	color: #8f506a;
+	line-height: 1.4;
+}
+.primary {
+	border: 0;
+	border-radius: 999px;
+	background: var(--wine);
+	color: #fff;
+	padding: 17px 23px;
+	font-weight: 700;
+	font-size: 16px;
+	width: 100%;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	transition:
+		background 0.2s,
+		transform 0.2s;
+}
+.primary:hover {
+	background: #a53e66;
+	transform: translateY(-2px);
+}
+.primary:active {
+	transform: translateY(0);
+}
+.primary span {
+	font-size: 22px;
+	line-height: 1;
+}
+.feedback {
+	min-height: 20px;
+	margin-top: 8px;
+	color: var(--wine);
+	font-size: 13px;
+}
+.signature {
+	font-size: 14px;
+	margin: 14px 0 0;
+	line-height: 1.4;
+}
+.signature em {
+	font-family: Georgia, serif;
+	font-size: 24px;
+	color: var(--plum);
+}
+footer {
+	text-align: center;
+	padding: 8px 0 30px;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.18em;
+	color: var(--wine);
+}
+footer span {
+	color: #df6b98;
+}
+:focus-visible {
+	outline: 3px solid #e482aa;
+	outline-offset: 4px;
+}
+@media (max-width: 540px) {
+	.topbar {
+		padding: 17px 18px;
+	}
+	.top-link {
+		font-size: 13px;
+	}
+	main {
+		padding: 0 10px 19px;
+	}
+	.poster {
+		border-radius: 17px;
+	}
+	.details {
+		border-radius: 20px;
+		padding: 28px 20px;
+	}
+	.date-card {
+		padding: 18px 14px;
+		gap: 15px;
+	}
+	.poster-note {
+		margin: 0;
+	}
+	.scroll-link {
+		padding-top: 18px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	* {
+		transition: none !important;
+	}
+}
+/* Position typography in the open areas of the photographic collage. */
+.letter {
+	top: 22.3%;
+	left: 21%;
+	right: 19%;
+	font-size: 3.75cqw;
+	line-height: 1.16;
+}
+.letter .salutation {
+	font-size: 4.3cqw;
+	margin-bottom: 2.4cqw;
+}
+.party-title {
+	top: 41.5%;
+	left: 21%;
+	right: 7%;
+}
+.party-title h1 {
+	font-size: 15.2cqw;
+	letter-spacing: -0.07em;
+}
+.party-title h1 em {
+	margin-top: 2cqw;
+}
+.date-stamp {
+	right: 0;
+	top: 0.3cqw;
+	font-size: 3.05cqw;
+	background: transparent;
+	padding: 0;
+}
+.bye {
+	left: 1.3cqw;
+	bottom: 1.8cqw;
+	font-size: 3.05cqw;
+}
+.poster-note {
+	bottom: auto;
+	top: 64%;
+	left: 24%;
+	max-width: 39%;
+	text-align: center;
+	font-size: 3.1cqw;
+	line-height: 1.32;
+	font-family: Georgia, serif;
+	font-style: italic;
+	letter-spacing: 0;
+	margin: 0;
+	text-shadow: none;
+}
+.letter {
+	top: 20.9%;
+	left: 20.7%;
+	right: 18.5%;
+	font-size: 3.47cqw;
+	line-height: 1.16;
+}
+.letter .salutation {
+	margin-bottom: 2cqw;
+}
+.party-title {
+	top: 43.1%;
+	right: 10%;
+}
+.party-title h1 {
+	font-size: 14.5cqw;
+}
+.date-stamp {
+	right: -0.9cqw;
+}
+.party-title h1 em {
+	margin-right: 16cqw;
+	margin-top: 0.7cqw;
+}
+
+</style>
+</head>
+
+<body>
+    <header class="topbar"><a href="#invite" class="brand">girls<span>✳</span>party</a><a href="#details" class="top-link">Детали вечеринки <span>♡</span></a></header>
+    <main>
+        <section class="hero" id="invite" aria-label="Приглашение на девичник">
+            <article class="poster">
+                <img class="collage" src="img.png" alt="">
+                <div class="letter">
+                    <p class="salutation">Дорогая Александра!</p>
+                    <p>Мы знаем, что впереди у тебя самый важный и волнительный день. И мы, твои подруги, хотим пригласить тебя на вечеринку, посвящённую новому этапу твоей жизни!</p>
+                </div>
+                <div class="party-title">
+                    <h1><span>GIRLS</span><em>PARTY</em></h1>
+                </div>
+                <p class="poster-note">Одевайся нарядно и возьми с собой<br>хорошее настроение! ♡</p>
+            </article>
+            <a class="scroll-link" href="#details">Листай, красавица <span>⌄</span></a>
+        </section>
+        <section class="details" id="details">
+            <div class="section-kicker">♡ &nbsp; SAVE THE DATE &nbsp; ♡</div>
+            <h2>Этот вечер —<br><i>для тебя!</i></h2>
+            <p class="detail-intro">Собираемся вместе, чтобы отпраздновать начало твоей новой главы. Будет много смеха, красивых кадров и незабываемых моментов.</p>
+            <div class="date-card">
+                <div class="big-date">06<span>.</span>01</div>
+                <div class="day-info"><strong>6 января 2027</strong><span>Среда · 19:00</span><span>Место встречи сообщим отдельно</span></div>
+            </div>
+            <!-- <div class="dress-card">
+                <div class="dress-icon" aria-hidden="true">♡</div>
+                <div>
+                    <h3>Dress code: White</h3>
+                    <p>Белый образ, купальник и самое прекрасное настроение.</p>
+                </div>
+            </div> -->
+            <button class="primary" id="calendar">Сохранить дату <span aria-hidden="true">♡</span></button>
+            <div class="feedback" role="status" id="feedback"></div>
+            <p class="signature">С любовью,<br><em>твои девочки ♡</em></p>
+        </section>
+    </main>
+    <footer>GIRLS PARTY <span>♥</span> 2026</footer>
+    <script>
+        document.getElementById('calendar').addEventListener('click', () => {
+            const lines = [
+                'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Girls Party//Invitation//RU', 'CALSCALE:GREGORIAN',
+                'BEGIN:VEVENT', 'UID:girls-party-alexandra-20260820@invitation.local',
+                'DTSTAMP:20261229T000000Z', 'DTSTART:20260820T173000', 'SUMMARY:Girls Party — девичник',
+                'DESCRIPTION:Белый образ и купальник. Место встречи сообщим отдельно.',
+                'END:VEVENT', 'END:VCALENDAR', ''
+            ];
+            const url = URL.createObjectURL(new Blob([lines.join('\r\n')], {
+                type: 'text/calendar;charset=utf-8'
+            }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'girls-party.ics';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            document.getElementById('feedback').textContent = 'Файл календаря готов. Открой его, чтобы добавить событие.';
+        });
+    </script>
+</body>
+
+</html>
